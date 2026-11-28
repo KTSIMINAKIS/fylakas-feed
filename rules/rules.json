@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": 1,
- "updated": "2026-11-04",
+ "version": 2,
+ "updated": "2026-11-28",
  "note": "Κανόνες του Φύλακα. Τα κείμενα συγκρίνονται σε πεζά, χωρίς τόνους, με ς=σ. Domains: τα επίσημα κάθε εταιρείας (μετράνε και τα subdomains).",
  "brands": [
   {
@@ -2833,6 +2833,27 @@
    "re": "(πατηστε|πατησε|κανε κλικ|κανετε κλικ|επισκεφθ|μπειτε|συνδεθειτε|click|tap|visit|log ?in|klicken|tippen|cliquez|appuyez|clicca|tocca|haga clic|pulse|clique|toque)",
    "el": "Σε σπρώχνει να πατήσεις σύνδεσμο.",
    "en": "It pushes you to tap a link."
+  },
+  {
+   "id": "wrongnum",
+   "w": 20,
+   "re": "(συγγνωμη|συγνωμη|sorry|entschuldigung|pardon|scusa|perdon|desculpa).{0,40}(λαθοσ αριθμ|λαθοσ νουμερ|wrong number|falsche nummer|mauvais numero|numero sbagliato|numero equivocado|numero errado)|^(γεια|γεια σου|καλησπερα|καλημερα|hi|hello|hey|hallo|salut|ciao|hola|ola)[ ,!.]*(εισαι|ειστε|is this|are you|bist du|c'?est|sei|eres|es)( ο| η| the)? [\\p{L}]{2,20} ?[;?]",
+   "el": "Μοιάζει με «λάθος αριθμό» από άγνωστο. Έτσι ξεκινούν πολλές απάτες με «φιλίες» και επενδύσεις. Αν δεν τον ξέρεις, μην πιάνεις κουβέντα.",
+   "en": "Looks like a “wrong number” message from a stranger. Many friendship and investment scams start this way. If you don’t know them, don’t start chatting."
+  },
+  {
+   "id": "callback",
+   "w": 30,
+   "re": "(αν δεν (την |το |τη )?(κανατε|εκανεσ|εγινε απο εσασ|αναγνωριζετε|αναγνωριζεισ)|δεν (την |το )?(κανατε|αναγνωριζετε) εσεισ|if (this|it) (was|wasn'?t) (not )?you|if you did ?n'?o?t (make|authori[sz]e|recogni[sz]e)|not you\\?|wenn sie (das|dies) nicht|si ce n'?est pas vous|se non sei stato|si no fue usted).{0,90}(καλεστε|καλεσε|τηλεφωνηστε|επικοινωνηστε|πατηστε|call|contact|ring|tap|anrufen|appelez|chiama|llame)",
+   "el": "Σου λέει να καλέσεις ή να πατήσεις «αν δεν το έκανες εσύ». Μην καλείς τον αριθμό του μηνύματος: πάρε την τράπεζα από τον αριθμό που γράφει η κάρτα σου.",
+   "en": "It tells you to call or tap “if it wasn’t you”. Don’t call the number in the message: call your bank on the number printed on your card."
+  },
+  {
+   "id": "qr",
+   "w": 15,
+   "re": "(σκαναρ|σαρωσ|scan|scann|escane|digitalizz)[\\p{L}\\p{N}_]*.{0,30}(qr)",
+   "el": "Σου ζητά να σκανάρεις έναν κωδικό QR. Τα QR κρύβουν links: μην πληρώνεις και μη δίνεις στοιχεία από QR που σου ήρθε σε μήνυμα.",
+   "en": "It asks you to scan a QR code. QR codes hide links: don’t pay or give details from a QR code you got in a message."
   }
  ],
  "blockDomains": [],
