@@ -29,6 +29,12 @@ jobs:
           mkdir -p private
           printf '%s\n' "$FEED_KEY" > private/feed-signing-key.pem
           chmod 600 private/feed-signing-key.pem
+      - name: Refresh the spyware list from public research (keeps the old list if anything fails)
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 https://github.com/mvt-project/mvt-indicators /tmp/mvt-indicators
+          git clone -q --depth 1 https://github.com/AmnestyTech/investigations /tmp/amnesty
+          python3 -I tools/build_spyware.py /tmp/mvt-indicators /tmp/amnesty
       - name: Build and sign (reuse this week's base list, add a small delta)
         env:
           GITHUB_TOKEN: ${{ github.token }}

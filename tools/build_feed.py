@@ -165,6 +165,10 @@ def main():
         "base.bin": pack(base, base_version),
         "delta.bin": pack(delta, version),
     }
+    # 0.9: spyware addresses (Amnesty CC BY 4.0, mvt-indicators MIT), rebuilt by tools/build_spyware.py; old apps ignore it
+    spy = os.path.join(ROOT, "rules", "spyware.txt")
+    if os.path.exists(spy):
+        files["spyware.txt"] = open(spy, "rb").read()
     manifest = {
         "format": 1,
         "version": version,
